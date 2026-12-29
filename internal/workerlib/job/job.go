@@ -17,7 +17,7 @@ type Job interface {
 	GetID() uuid.UUID
 	Stop() error
 	GetStatus() *Status
-	GetStream(ctx context.Context) <-chan []byte
+	GetStream(ctx context.Context) (<-chan []byte, error)
 	Cleanup(ctx context.Context) error
 }
 
@@ -113,7 +113,7 @@ func (j *job) GetStatus() *Status {
 	return j.status.Load().(*Status)
 }
 
-func (j *job) GetStream(ctx context.Context) <-chan []byte {
+func (j *job) GetStream(ctx context.Context) (<-chan []byte, error) {
 	return j.logger.GetStream(ctx)
 }
 
