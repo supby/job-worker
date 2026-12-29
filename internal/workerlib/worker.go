@@ -96,7 +96,7 @@ func (w *worker) GetStream(ctx context.Context, jobID uuid.UUID) (<-chan []byte,
 		return nil, err
 	}
 
-	return j.GetStream(ctx), nil
+	return j.GetStream(ctx)
 }
 
 func (w *worker) Cleanup(ctx context.Context) error {
